@@ -1,9 +1,14 @@
-set -o errexit -o nounset -o pipefail
-shopt -s nullglob
+#!/usr/bin/env bash
 
-readonly RECIPIENTS_PATH="$MISE_PROJECT_ROOT/tasks/recipients.txt"
-readonly SOURCE_DIRECTORY="$MISE_PROJECT_ROOT/src"
-readonly DISTRIBUTION_DIRECTORY="$MISE_PROJECT_ROOT/dist"
+set -o errexit -o nounset -o pipefail
+shopt -s inherit_errexit nullglob
+IFS=$'\n\t'
+
+PROJECT_ROOT=$(git rev-parse --show-toplevel)
+readonly PROJECT_ROOT
+readonly RECIPIENTS_PATH="$PROJECT_ROOT/tasks/recipients.txt"
+readonly SOURCE_DIRECTORY="$PROJECT_ROOT/src"
+readonly DISTRIBUTION_DIRECTORY="$PROJECT_ROOT/dist"
 readonly ENCRYPTED_ARCHIVE_PATH="$DISTRIBUTION_DIRECTORY/fonts.tar.gz.age"
 
 mkdir -p -- "$DISTRIBUTION_DIRECTORY"
